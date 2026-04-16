@@ -15,10 +15,11 @@ static int screen_off(void) {
     return (buf[0] == '0');
 }
 
-int main() {
+int main(int argc, char** argv) {
     int fd = open("/dev/input/event4", O_RDONLY);
     if (fd < 0) {
         perror("open");
+        printf("\nusage: su -c %s &\n ", argv[0]);
         return 1;
     }
     if (ioctl(fd, EVIOCGRAB, (void *)1) < 0) {
